@@ -3,6 +3,20 @@
 
 This repository contains generated native C++ blocks and a standalone SDL3 game launcher. It does not require Atari 2600 Recomp to be installed at runtime.
 
+## Your game dump is required
+
+The original Pitfall! cartridge file and its raw bytes are **not** included in this repository or its release binaries. On first launch, open the **Game ROM** tab and select your own legally obtained raw Pitfall! (USA) Atari 2600 dump.
+
+Accepted file extensions: `.a26`, `.bin`, or `.rom`.
+
+The selected file must be exactly 4,096 bytes and match this build's expected SHA-256:
+
+```
+c56c99d9e00136a015a485851e0e925c6327ea2b20aa7d3daecfbd7f9afcfdf0
+```
+
+This is a title-specific native recompilation, not a general-purpose emulator. Its generated native blocks are tied to that exact ROM revision. Start Game remains disabled until the dump passes size, reset-vector, and SHA-256 validation. The selected file path is saved locally so you normally only need to choose it once; the ROM itself is never copied into this project.
+
 ## Build a native executable
 
 Requirements: CMake 3.24+, a C++20 compiler/toolchain, Git, and internet access for the first configure when pinned dependencies are not already installed. The project fetches pinned SDL3 and Dear ImGui versions when suitable installed packages are not available.
@@ -48,8 +62,12 @@ A successful build confirms that the generated source and launcher compile; it d
 ## Provenance
 
 - ROM SHA-256: c56c99d9e00136a015a485851e0e925c6327ea2b20aa7d3daecfbd7f9afcfdf0
-- The original ROM file is not included; read-only cartridge data is embedded as generated C++.
+- The original ROM file and raw cartridge bytes are not included or embedded. The launcher requires the matching user-supplied dump before gameplay.
+
+## Releases
+
+Every push to `main` calculates the next minor version and publishes Linux x86_64, Apple Silicon macOS, and Windows x64 packages after all platform builds and tests pass. Releases include SHA-256 checksums.
 
 ## Distribution notice
 
-Generated native code and embedded cartridge data can be derived from copyrighted games. Only publish this repository when you hold the necessary distribution rights.
+Generated native game code can still be derived from copyrighted games. Only publish this repository when you hold the necessary distribution rights.
