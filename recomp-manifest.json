@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "project_name": "Pitfall---Pitfall-Harry-s-Jungle-Adventure-USA--Recomp",
+  "tool": "Atari 2600 Recomp",
+  "exporter_version": "0.2.0",
+  "game": {
+    "input_filename": "Pitfall! - Pitfall Harry's Jungle Adventure (USA).a26",
+    "rom_size_bytes": 4096,
+    "sha256": "c56c99d9e00136a015a485851e0e925c6327ea2b20aa7d3daecfbd7f9afcfdf0",
+    "reset_vector": "F000",
+    "mapper": "2K/4K linear",
+    "region": "NTSC initial profile",
+    "controllers": ["joystick", "paddle"]
+  },
+  "native_recompilation": {
+    "status": "static-block-code-generated",
+    "native_instruction_count": 1514,
+    "native_basic_block_count": 375,
+    "dynamic_exit_count": 9,
+    "unsupported_opcode_count": 0
+  },
+  "assets": {"raw_rom_included": false, "cartridge_data_embedded_as_cpp": true}
+}
